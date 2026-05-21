@@ -1,0 +1,3 @@
+[workspace]
+members = ["daemon", "src-tauri"]
+resolver = "2"

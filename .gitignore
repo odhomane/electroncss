@@ -1,0 +1,22 @@
+# Rust build artifacts
+target/
+*.d
+
+# Node
+node_modules/
+dist/
+
+# Tauri build artifacts
+src-tauri/target/
+src-tauri/electroncss-daemon-*
+
+# Superpowers brainstorming (keep specs/plans, ignore session content)
+.superpowers/brainstorm/*/content/
+.superpowers/brainstorm/*/state/
+
+# macOS
+.DS_Store
+
+# Env
+.env
+.env.local
