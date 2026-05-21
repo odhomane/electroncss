@@ -15,19 +15,22 @@
   let saving = $state(false);
   let error = $state("");
 
-  // Auto-fill argv path from bundle ID
+  // Auto-fill argv path from bundle ID — only when it looks complete (≥2 dots)
   function guessArgvPath(bid: string) {
     if (!bid) return "";
-    // Common Electron argv.json locations:
-    // ~/.{app-name}/argv.json  (most Electron apps)
-    // ~/.config/{app-name}/argv.json (Linux-style)
     const appName = bid.split(".").pop() || bid;
     return `~/.${appName.toLowerCase()}/argv.json`;
   }
 
+  let argvAutoFilled = $state(false);
+
   $effect(() => {
-    if (bundleId && !argvPath) {
+    // Only auto-fill when bundle ID has at least 2 dots (looks complete)
+    // and user hasn't manually edited the argv path
+    const looksComplete = bundleId.split(".").length >= 3;
+    if (looksComplete && (!argvPath || argvAutoFilled)) {
       argvPath = guessArgvPath(bundleId);
+      argvAutoFilled = true;
     }
   });
 
