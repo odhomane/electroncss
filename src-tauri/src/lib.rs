@@ -35,8 +35,15 @@ pub fn run() {
             .skip_taskbar(true)
             .build()?;
 
-            // Build tray icon
+            // Embed tray icon at compile time — monochrome gem outline template
+            // icon_as_template(true) lets macOS invert it for light/dark menu bar
+            let tray_icon = tauri::image::Image::from_bytes(
+                include_bytes!("../icons/tray.png")
+            ).expect("tray icon load failed");
+
             let _tray = TrayIconBuilder::new()
+                .icon(tray_icon)
+                .icon_as_template(true)
                 .tooltip("ElectronCSS")
                 .show_menu_on_left_click(false)
                 .on_tray_icon_event(|tray, event| {

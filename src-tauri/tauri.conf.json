@@ -12,10 +12,6 @@
     "security": {
       "csp": null
     },
-    "trayIcon": {
-      "iconPath": "icons/tray.png",
-      "iconAsTemplate": true
-    },
     "windows": []
   },
   "bundle": {
@@ -39,9 +35,5 @@
       "signingIdentity": null
     }
   },
-  "plugins": {
-    "positioner": {
-      "default": "TrayCenter"
-    }
-  }
+  "plugins": {}
 }
